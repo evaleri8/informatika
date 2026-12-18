@@ -1,11 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Векторная графика</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 31. Лекция. Векторная графика</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse;display:block;max-width:100%;overflow:auto} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#10-base">← К списку уроков</a>
+<span class="lesson-tag">10 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №31 · Лекция</p><h1>Векторная графика</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> собирать векторное изображение из редактируемых объектов и сохранять рабочий SVG.</div>
+<h2>1. Вектор и растр решают разные задачи</h2><p>Растр хранит значения пикселей. Вектор описывает геометрию: координаты, размеры, кривые, заливки и контуры. Поэтому значок из векторных фигур удобно печатать в разных размерах. При отображении на экране он всё равно рисуется пикселями, но при каждом масштабе заново вычисляется по исходной геометрии. Фотографию обычно хранят как растр.</p>
+<h2>2. Объекты, порядок и группы</h2><p>Заливка закрашивает внутреннюю область, обводка подчёркивает границу. Позднее нарисованный объект обычно перекрывает предыдущий. Группа позволяет перемещать несколько объектов вместе, не превращая их в одну фигуру. Изменение формы контура редактированием узлов отличается от перемещения объекта целиком.</p>
+<h2>3. Разбор: значок с двумя фигурами</h2><p>Скопируйте пример в текстовый редактор, сохраните UTF-8 как <code>sign.svg</code>, откройте в браузере или Inkscape. Задайте размер холста 120 × 80, затем рисуйте фон и круг.</p>
+<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"&gt;
+  &lt;rect x="10" y="10" width="100" height="60" rx="8" fill="#184E77"/&gt;
+  &lt;circle cx="60" cy="40" r="20" fill="#FFCB77"/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Круг появляется поверх прямоугольника. Если поменять их строки местами, непрозрачный прямоугольник закроет круг. Если <code>width</code> и <code>height</code> увеличить до 240 и 160, оставив <code>viewBox</code> и координаты прежними, пропорции сохранятся. Экспорт в PNG зафиксирует число пикселей.</p>
+<h2>4. Разбор: изменить знак, не трогая фон</h2><p>У значка круг с центром (60; 40), радиус 20, прямоугольник начинается в точке (10; 10). Положительное направление X идёт вправо, Y — вниз. Чтобы сдвинуть круг вправо на 10 условных единиц, можно изменить его <code>cx</code> с 60 до 70. Но если поверх круга уже нарисован символ, ручная правка двух элементов легко создаст перекос. Надёжнее объединить круг и символ в группу и изменить положение группы. Все её дочерние элементы сдвинутся одинаково, а прямоугольник, записанный вне группы, останется на месте.</p>
+<h2>5. Внешний размер и область координат</h2><p>Атрибуты <code>width</code> и <code>height</code> задают внешний размер рисунка, <code>viewBox</code> связывает его с внутренними координатами. Значения 0 0 120 80 задают начало и размеры внутренней области. Если поменять только <code>viewBox</code> на 0 0 240 160 при прежнем внешнем размере, геометрия займёт примерно половину прежней ширины и высоты, а не увеличится. Для масштабирования без изменения пропорций сравнивайте отношение ширины к высоте.</p><p>Распространённая ошибка — считать, что переименование PNG в SVG переводит картинку в вектор. Расширение не меняет содержимое файла; для векторного изображения нужна явная геометрия.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

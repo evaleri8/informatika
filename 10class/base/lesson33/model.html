@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Конструктор 3D-модели</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#f4f7fb;color:#152842;margin:0}main{max-width:980px;margin:auto;padding:20px}fieldset,canvas,table{margin:12px 0;background:#fff;border:1px solid #b5c3d4;border-radius:8px}fieldset{display:flex;flex-wrap:wrap;gap:12px}label{display:inline-flex;flex-direction:column}input{width:7ch}button,select{font:inherit;margin:4px;padding:4px 8px}canvas{width:100%;height:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px;border-bottom:1px solid #d5deea}th{background:#e8eff8}.scroller{overflow-x:auto}#message{font-weight:bold;min-height:1.5em}</style></head>
+<body><main><p><a href="practice.html">← К практической работе</a></p><h1>Конструктор прямоугольных деталей</h1>
+<p>Задайте размеры и координаты центра. Ось Z направлена вверх; поворот выполняется вокруг Z. Сменить вид — не то же самое, что повернуть деталь.</p>
+<form id="settings"><fieldset><legend>Параметры выбранной детали</legend>
+<label>Ширина X<input id="w" type="number" step="any" min="0.05" max="100" value="2" required></label>
+<label>Глубина Y<input id="d" type="number" step="any" min="0.05" max="100" value="2" required></label>
+<label>Высота Z<input id="h" type="number" step="any" min="0.05" max="100" value="2" required></label>
+<label>Центр X<input id="x" type="number" step="any" min="-100" max="100" value="0" required></label>
+<label>Центр Y<input id="y" type="number" step="any" min="-100" max="100" value="0" required></label>
+<label>Центр Z<input id="z" type="number" step="any" min="-100" max="100" value="1" required></label>
+<label>Поворот, °<input id="a" type="number" step="any" min="-360" max="360" value="0" required></label>
+<label>Цвет<input id="c" type="color" value="#0087ad"></label>
+</fieldset><button type="submit" id="add">Добавить деталь</button><button type="submit" id="change" disabled>Обновить выбранную</button>
+<button type="button" id="clear">Очистить</button><button type="button" id="save">Скачать OBJ</button></form>
+<p id="message" aria-live="polite"></p>
+<label>Вид <select id="view"><option value="iso">Под углом</option><option value="top">Сверху</option><option value="front">Спереди</option></select></label>
+<canvas id="canvas" width="900" height="420" aria-label="Графическое представление модели"></canvas>
+<div class="scroller"><table><thead><tr><th>Деталь</th><th>Размеры (X; Y; Z)</th><th>Центр (X; Y; Z)</th><th>Поворот</th><th>Действие</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>В OBJ сохраняется геометрия, но не цвет линий конструктора. Пока редактируете, не закрывайте страницу: она не сохраняет проект автоматически.</p></main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const names=['w','d','h','x','y','z','a','c'];
+const units=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]], faces=[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+const vertices=o=>{const r=o.a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return units.map(([x,y,z])=>[o.x+c*x*o.w/2-s*y*o.d/2,o.y+s*x*o.w/2+c*y*o.d/2,o.z+z*o.h/2]);};
+const flatten=([x,y,z])=>by('view').value==='top'?[x,-y]:by('view').value==='front'?[x,-z]:[0.87*(x-y),0.5*(x+y)-z];
+let boxes=[], selected=-1;
+function render(){
+ const canvas=by('canvas'), ctx=canvas.getContext('2d');ctx.clearRect(0,0,900,420);
+ const proj=boxes.map(o=>vertices(o).map(flatten)), cloud=proj.flat().concat([flatten([0,0,0]),flatten([1,0,0]),flatten([0,1,0]),flatten([0,0,1])]);
+ const lo=[0,1].map(i=>Math.min(...cloud.map(p=>p[i]))),hi=[0,1].map(i=>Math.max(...cloud.map(p=>p[i])));
+ const k=Math.min(100,800/Math.max(1,hi[0]-lo[0]),330/Math.max(1,hi[1]-lo[1]));
+ const px=([x,y])=>[450+(x-(hi[0]+lo[0])/2)*k,210+(y-(hi[1]+lo[1])/2)*k];
+ const line=(p,q,color,width)=>{ctx.beginPath();ctx.moveTo(...px(p));ctx.lineTo(...px(q));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
+ proj.forEach((v,i)=>edges.forEach(([a,b])=>line(v[a],v[b],boxes[i].c,selected===i?3:2)));
+ ctx.font='14px system-ui';const zero=flatten([0,0,0]);[['X',[1,0,0],'#842440'],['Y',[0,1,0],'#234b8c'],['Z',[0,0,1],'#245f31']].forEach(([t,v,c])=>{const q=flatten(v);if(q[0]===0&&q[1]===0)return;line(zero,q,c,1);const [x,y]=px(q);ctx.fillStyle=c;ctx.fillText(t,x+4,y-4)});
+ by('change').disabled=selected<0;
+ by('rows').replaceChildren(...boxes.map((o,i)=>{
+   const row=document.createElement('tr');
+   [String(i+1)+(i===selected?' (выбрана)':''),[o.w,o.d,o.h].join('; '),[o.x,o.y,o.z].join('; '),o.a+'°'].forEach(v=>{const td=row.insertCell();td.textContent=v});
+   const td=row.insertCell(), b=document.createElement('button');b.textContent='Выбрать';b.type='button';b.onclick=()=>{selected=i;names.forEach(n=>by(n).value=o[n]);render()};td.append(b);return row;
+ }));
+}
+by('settings').addEventListener('submit',e=>{e.preventDefault();const o=Object.fromEntries(names.map(n=>[n,n==='c'?by(n).value:by(n).valueAsNumber]));if(names.slice(0,7).some(n=>!Number.isFinite(o[n])))return;
+ if(e.submitter===by('change')&&selected>=0){boxes[selected]=o;by('message').textContent='Выбранная деталь обновлена.'} else if(boxes.length<15){boxes.push(o);selected=boxes.length-1;by('message').textContent='Деталь добавлена.'}else{by('message').textContent='Ограничение конструктора: 15 деталей.'}
+ render()});
+by('view').onchange=render;
+by('clear').onclick=()=>{boxes=[];selected=-1;by('message').textContent='Модель очищена.';render()};
+by('save').onclick=()=>{if(!boxes.length){by('message').textContent='Сначала добавьте хотя бы одну деталь.';return}const out=['# Model, Z up'];
+ boxes.forEach((o,i)=>{out.push('o box_'+(i+1));vertices(o).forEach(v=>out.push('v '+v.map(t=>t.toFixed(5)).join(' ')));faces.forEach(f=>out.push('f '+f.map(t=>1+8*i+t).join(' ')))});
+ const blob=new Blob([out.join('\n')+'\n'],{type:'text/plain'}), url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='model.obj';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+render();
+</script></body></html>
