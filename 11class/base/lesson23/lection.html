@@ -1,11 +1,17 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Подпрограммы</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 23. Лекция. Подпрограммы</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №23 · Лекция</p><h1>Подпрограммы</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>Для чего вводят подпрограммы</h2><p>Подпрограмма выделяет отдельную часть алгоритма. В Python подпрограмму обычно оформляют функцией. Функция определяется командой def; сразу после определения её тело не выполняется. Чтобы тело выполнилось, функцию вызывают по имени.</p><h2>Параметр, аргумент и результат</h2><p>Параметр — имя входной величины в определении. Аргумент — конкретное значение при вызове. return возвращает значение туда, откуда вызвали функцию, и завершает выполнение её тела. print лишь показывает значение на экране. Если явного return нет, функция возвращает None.</p><h2>Разбор: стоимость поездки</h2><p>Стоимость составляет 80 рублей за посадку и 25 рублей за каждый километр. Создадим функцию для целого неотрицательного числа километров и используем её дважды. Переменная km внутри функции получает значение аргумента, а программа снаружи складывает два возвращённых числа.</p><pre><code>def trip_cost(km):
+    return 80 + 25 * km
+
+first = trip_cost(4)
+second = trip_cost(7)
+print(first)
+print(second)
+print(first + second)</code></pre><p>Для 4 км функция возвращает 180, для 7 км — 255. Общая стоимость 435. Вызов trip_cost(0) вернёт 80. Если поставить print вместо return, переменные first и second не будут содержать стоимости.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

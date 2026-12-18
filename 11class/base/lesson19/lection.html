@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Разработка и программная реализация алгоритмов решения задач методом перебора</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 19. Лекция. Разработка и программная реализация алгоритмов решения задач методом перебора</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №19 · Лекция</p><h1>Разработка и программная реализация алгоритмов решения задач методом перебора</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>Полный перебор</h2><p>Перебор проверяет каждый кандидат из заранее определённого набора. Надёжное решение должно объяснять, почему набор содержит все возможные ответы. Для целых от a до b включительно используют range(a, b + 1). Для пары значений часто нужны два вложенных цикла.</p><h2>Разбор: два товара на 80 рублей</h2><p>Блокнот стоит 14 рублей, карандаш 6 рублей. Нужно найти все пары количеств, если куплен хотя бы один товар каждого вида и потрачено ровно 80. Блокнотов не может быть больше 80 // 14, карандашей больше 80 // 6. В этих границах проверяем равенство 14x + 6y = 80.</p><pre><code>for x in range(1, 80 // 14 + 1):
+    for y in range(1, 80 // 6 + 1):
+        if 14 * x + 6 * y == 80:
+            print(x, y)</code></pre><p>Если x = 1, остаётся 66 рублей, значит y = 11. Если x = 2, остаётся 52, которое не делится на 6. Всего программа выводит пары 1 11 и 4 4. При переборе всех вариантов останавливаться после первой пары нельзя.</p><h2>Первый ответ или все ответы</h2><p>Первый подходящий элемент минимален только при переборе кандидатов в порядке возрастания. Команда break завершает лишь тот цикл, в теле которого находится. Если требуется количество решений, увеличивайте счётчик, а не используйте break.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

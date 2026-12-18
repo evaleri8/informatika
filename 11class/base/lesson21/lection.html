@@ -1,11 +1,15 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Табличные величины (массивы)</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 21. Лекция. Табличные величины (массивы)</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №21 · Лекция</p><h1>Табличные величины (массивы)</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>Табличная величина и список</h2><p>В одномерном массиве элементы расположены по порядку и доступны по номеру. В Python для школьных задач удобно использовать список (list). Список можно менять, а индексы начинаются с нуля. Для списка длины n последний неотрицательный индекс равен n − 1.</p><h2>Чтение и просмотр</h2><p>Запись <code>a = list(map(int, input().split()))</code> читает строку, разделяет её на фрагменты по пробелам, преобразует каждый фрагмент в целое число и собирает список. Когда нужен только элемент, пишут <code>for value in a</code>. Когда важен номер элемента, удобен цикл по индексам.</p><h2>Разбор: соседние измерения</h2><p>Посчитаем, сколько раз следующее измерение строго больше предыдущего. Начиная с индекса 1, сравниваем a[i] с a[i − 1]. Первая ячейка не имеет предыдущей. Пример не требует изменения списка.</p><pre><code>a = list(map(int, input().split()))
+rises = 0
+for i in range(1, len(a)):
+    if a[i] &gt; a[i - 1]:
+        rises += 1
+print(rises)</code></pre><p>Для 3 5 5 2 7 получаем сравнения 5 &gt; 3, 5 &gt; 5, 2 &gt; 5 и 7 &gt; 2. Истинны первое и последнее, результат 2. Для одного значения сравнивать нечего, результат 0.</p><h2>Изменение элемента</h2><p>Команда a[i] = 0 изменяет сам список. Если надо сохранить исходные данные, можно создать копию a.copy() и изменять её. Запись b = a не делает копию: обе переменные будут указывать на один список.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

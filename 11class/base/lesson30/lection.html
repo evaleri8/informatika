@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Численное решение уравнений с помощью подбора параметра</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 30. Лекция. Численное решение уравнений с помощью подбора параметра</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №30 · Лекция</p><h1>Численное решение уравнений с помощью подбора параметра</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> находить приближённое решение уравнения одним изменяемым параметром и обосновывать точность ответа.</div>
+<h2>1. Невязка и поиск приближения</h2><p>Уравнение «левая часть = правая часть» удобно переписать в виде <strong>F(x) = 0</strong>: F(x) — разность левой и правой частей, или <strong>невязка</strong>. Численный метод подбирает значение x, при котором абсолютная величина невязки мала. Ответ необходимо подставить в исходную формулу и проверить, подходит ли он по смыслу.</p>
+<h2>2. Разбор: уравнение с положительным корнем</h2><p>Ищем положительное решение x² + 2x = 48. В A2 вводим начальное приближение 5, в B2 — формулу <code>=A2^2+2*A2-48</code>.</p><ol><li>Меняем только A2. Для x = 5 невязка −13, для x = 8 она 32, поэтому на этом промежутке у непрерывной функции есть корень.</li><li>При ручном подборе можно делить промежуток пополам. При x = 6,5 невязка 7,25, оставляем [5; 6,5]. При x = 5,75 невязка −3,4375, оставляем [5,75; 6,5]. Дальше повторяем, пока не достигнем заданной точности. Прямая проверка x = 6 даёт ноль.</li><li>В настольном <a href="https://support.microsoft.com/ru-ru/excel/use-goal-seek-to-find-the-result-you-want-by-adjusting-an-input-value">Excel</a> выберите «Данные → Анализ „что если“ → Подбор параметра». В <a href="https://help.libreoffice.org/latest/ru/text/scalc/guide/goalseek.html?DbPAR=CALC">LibreOffice Calc</a> выберите «Сервис → Подбор параметра». Укажите ячейку с формулой B2, целевое значение 0 и изменяемую ячейку A2. Начните с x = 5.</li><li>Подставляем найденное значение в левую часть: 6² + 2 · 6 = 48. Проверяем, что x положительно. Если начать поиск с отрицательного значения, инструмент может найти другое решение, x = −8; оно математически верно, но не подходит под условие.</li></ol>
+<h2>3. Что не гарантирует инструмент</h2><p>Подбор параметра работает с одной изменяемой ячейкой и обычно даёт одно приближение. Он не подтверждает, что это единственный корень. Если решение не найдено, результат зависит от начального значения и вида формулы; проверьте уравнение и попробуйте разумный интервал. Если в вашем редакторе нет подбора параметра, можно делить промежуток со сменой знака пополам вручную.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

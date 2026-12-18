@@ -1,11 +1,16 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Обработка символьных данных</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 20. Лекция. Обработка символьных данных</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №20 · Лекция</p><h1>Обработка символьных данных</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>Символьные данные</h2><p>Строка (str) представляет последовательность символов. Первый индекс равен 0, последний можно записать как −1. Функция len(s) считает символы, включая пробелы. Срез s[a:b] включает символ с индексом a и исключает b. Индекс пустой строки недоступен.</p><h2>Изменение и обработка</h2><p>Отдельный символ строки нельзя заменить командой s[0] = ... . Методы lower(), strip() и replace() возвращают новую строку. Если результат нужен дальше, его сохраняют: s = s.lower(). Метод strip() убирает пробельные символы только с краёв.</p><h2>Разбор: гласные в строке</h2><p>Нужно посчитать русские гласные, не различая регистр. Сначала приводим строку к нижнему регистру, затем перебираем символы и проверяем принадлежность строке гласных.</p><pre><code>text = input().lower()
+vowels = "аеёиоуыэюя"
+count = 0
+for char in text:
+    if char in vowels:
+        count += 1
+print(count)</code></pre><p>Для ввода «Ёж и кот!» гласные ё, и, о, поэтому вывод 3. Пробелы и знак восклицания не входят в строку vowels. Пустая строка даёт 0, поскольку цикл не выполнится.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

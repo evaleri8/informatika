@@ -1,11 +1,21 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Разработка и программная реализация алгоритмов решения типовых задач</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 18. Лекция. Разработка и программная реализация алгоритмов решения типовых задач</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №18 · Лекция</p><h1>Разработка и программная реализация алгоритмов решения типовых задач</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>От условия к алгоритму</h2><p>В типовой задаче удобно отдельно определить входные данные, ожидаемый результат и действие для одного элемента. Если вход содержит n измерений, то тело цикла должно прочитать ровно n значений.</p><h2>Сумма, счётчик и экстремум</h2><p>Сумму и счётчик начинают с нуля. Сумма увеличивается на значение элемента; счётчик увеличивается на один. Для максимума произвольных чисел ноль не подходит: при отрицательных данных он может оказаться больше всех значений. Если набор не пуст, можно начать с первого элемента.</p><h2>Разбор: средний результат выше порога</h2><p>Дано n ≥ 0 целых измерений; берём только значения не меньше 10. Нужно вывести среднее с одним знаком после точки или слово «нет», если подходящих значений нет. На входе первая строка содержит n, затем по одному измерению на строке. Сначала находим сумму и количество, затем делим только при ненулевом количестве.</p><pre><code>n = int(input())
+total = 0
+count = 0
+for _ in range(n):
+    value = int(input())
+    if value &gt;= 10:
+        total += value
+        count += 1
+if count == 0:
+    print("нет")
+else:
+    print(f"{total / count:.1f}")</code></pre><p>Для 4 измерений 8, 10, 14, 6 включаем 10 и 14. Получаем total = 24, count = 2, вывод 12.0. При входе 0 цикл не выполняется и выводится «нет». Граница входит в выборку, потому что сказано «не меньше».</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

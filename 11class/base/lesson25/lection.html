@@ -1,11 +1,14 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Анализ данных. Основные задачи анализа данных</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 25. Лекция. Анализ данных. Основные задачи анализа данных</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №25 · Лекция</p><h1>Анализ данных. Основные задачи анализа данных</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> подобрать показатель под вопрос и отличить вывод по данным от догадки о причинах.</div>
+<h2>1. От наблюдений к ответу</h2><p><strong>Данные</strong> — записи о наблюдениях. Например, в журнале библиотеки одна строка соответствует одному дню, а её поля описывают дату, число посетителей и число выданных книг. <strong>Анализ данных</strong> помогает ответить на вопрос с опорой на такие записи: что происходит обычно, какие группы отличаются, как показатель менялся.</p>
+<h2>2. Разные вопросы требуют разных действий</h2><ul><li><strong>Описать</strong> — узнать, сколько посетителей обычно приходит и велик ли разброс.</li><li><strong>Сравнить</strong> — проверить, где посещаемость выше, сравнивая данные, собранные в одинаковых условиях.</li><li><strong>Найти изменение</strong> — посмотреть, растёт ли число посещений по неделям.</li><li><strong>Найти необычное значение</strong> — отметить день, резко отличающийся от остальных, и выяснить, не ошибка ли это.</li><li><strong>Сделать прогноз</strong> — оценить будущее значение, указав, на каких данных и допущениях основана оценка.</li></ul>
+<h2>3. Среднее, медиана и размах</h2><p><strong>Среднее</strong> — сумма значений, делённая на их количество. Чтобы найти <strong>медиану</strong>, упорядочивают значения и берут центральное; при чётном количестве берут среднее двух центральных. <strong>Размах</strong> равен разности наибольшего и наименьшего значений и показывает разброс, но не объясняет, почему он возник.</p>
+<h2>4. Разбор: где типичный день более оживлённый?</h2><p>За четыре сопоставимых дня в читальном зале А было 20, 24, 24 и 32 посещения, в зале Б — 18, 21, 21 и 60.</p><ol><li>Считаем среднее: зал А — 100 ÷ 4 = 25; зал Б — 120 ÷ 4 = 30.</li><li>Сравниваем центральные значения: медианы равны 24 и 21 соответственно.</li><li>Сравниваем разброс: 32 − 20 = 12 в зале А; 60 − 18 = 42 в зале Б.</li><li>Формулируем вывод: если важна нагрузка за весь период, у Б выше среднее; если интересует типичный день, у А выше медиана. Необычный день с 60 посещениями заметно повлиял на среднее зала Б.</li></ol><p>Из этих чисел нельзя узнать, почему в зале Б пришло 60 человек. Это могло быть мероприятие, но для проверки нужны дополнительные сведения.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

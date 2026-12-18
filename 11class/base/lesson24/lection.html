@@ -1,11 +1,17 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Контрольная работа по теме &quot;Алгоритмы и элементы программирования&quot;</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 24. Лекция. Контрольная работа по теме &quot;Алгоритмы и элементы программирования&quot;</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №24 · Лекция</p><h1>Контрольная работа по теме &quot;Алгоритмы и элементы программирования&quot;</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><h2>Как выбрать конструкцию</h2><p>Представьте результат задачи: одно число, строка или последовательность. Составное условие отвечает за отбор. Цикл отвечает за повторение. Список хранит последовательность, которую предстоит повторно просмотреть или отсортировать. Подпрограмма выделяет часть решения, если у неё есть понятный вход и результат.</p><h2>Разбор: длины строк, начинающихся с нужного символа</h2><p>Дан непустой список слов. Нужно вернуть список длин слов, начинающихся на «к», не различая регистр, и упорядочить длины по убыванию. Разобьём задачу на отбор и упорядочивание. Вводим пустой список result, добавляем длину каждого подходящего слова, затем возвращаем результат сортировки.</p><pre><code>def lengths_starting_with(words, letter):
+    result = []
+    for word in words:
+        if word.lower().startswith(letter.lower()):
+            result.append(len(word))
+    return sorted(result, reverse=True)
+
+print(lengths_starting_with(["Кот", "мост", "книга", "кит"], "к"))</code></pre><p>Подходящие слова «Кот», «книга» и «кит» дают длины 3, 5 и 3. Вывод [5, 3, 3]. Повторы сохраняются. Если подходящих слов нет, возвращается [].</p><h2>Как записывать решение</h2><p>Укажите, какие данные получает программа или функция. В задачах на трассировку запишите значения переменных после каждой итерации. В задачах на сортировку соблюдайте выбранное направление, а в задачах на подпрограммы различайте возвращаемое значение и вывод.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

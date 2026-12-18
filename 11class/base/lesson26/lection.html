@@ -1,11 +1,18 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Последовательность решения задач анализа данных</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 26. Лекция. Последовательность решения задач анализа данных</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №26 · Лекция</p><h1>Последовательность решения задач анализа данных</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> пройти путь от вопроса до вывода и сохранить след исправлений.</div>
+<h2>1. Порядок работы</h2><ol><li><strong>Сформулируйте вопрос.</strong> Например: сколько участников зарегистрировано по каждому кружку за одну неделю?</li><li><strong>Определите, что означает строка.</strong> Здесь строка — одна запись о наборе, а не один человек. Нужны идентификатор записи, название кружка, число участников и период.</li><li><strong>Проверьте исходные данные.</strong> Сохраните исходную копию. Согласуйте написание названий, найдите дубликаты по ключу, проверьте числа и обозначьте пропуски.</li><li><strong>Посчитайте показатели.</strong> Сначала выберите только строки, подходящие под вопрос, затем сгруппируйте их и сложите значения.</li><li><strong>Представьте результат с ограничениями.</strong> Укажите, какие записи не вошли в итог и можно ли из имеющихся данных сделать более широкий вывод.</li></ol>
+<h2>2. Что исправлять, а что отмечать</h2><p>«Роботы» и « РОБОТЫ » можно привести к одному названию, если это один и тот же кружок. Повтор строки с тем же идентификатором и теми же данными учитывается один раз. Если один идентификатор сопровождается разными числами, автоматически выбрать правильное нельзя: нужно сверить источник. Пропуск — неизвестное значение, а 0 — известное значение «никого».</p>
+<h2>3. Разбор: журнал кружков</h2><pre><code>Код;Кружок;Число
+K01;Роботы;7
+K02; РОБОТЫ ;8
+K02; РОБОТЫ ;8
+K03;Рисование;6
+K04;Рисование;</code></pre><ol><li>Объединяем варианты написания «Роботы». У второй копии K02 тот же код, название и число: оставляем одну запись.</li><li>K04 не превращаем в ноль. Отмечаем, что значение отсутствует и не включено в расчёт.</li><li>Суммируем известные значения: «Роботы» — 7 + 8 = 15, «Рисование» — 6. В выводе пишем «по подтверждённым числам», а не «всего рисованием занимаются ровно шесть человек».</li></ol><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

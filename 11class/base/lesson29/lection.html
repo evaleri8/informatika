@@ -1,11 +1,15 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Работа с готовой компьютерной моделью</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 29. Лекция. Работа с готовой компьютерной моделью</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №29 · Лекция</p><h1>Работа с готовой компьютерной моделью</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> исследовать готовую модель, изменяя только входные данные и сравнивая результаты опытов.</div>
+<h2>1. Прочитайте правила до эксперимента</h2><p>Работая с готовой моделью, сначала выясните, какие ячейки вводят вручную и какие пересчитываются. Запишите исходный сценарий, затем меняйте по одному параметру. Иначе нельзя определить, с каким изменением связан новый результат.</p>
+<h2>2. Готовая модель: наполнение бака</h2><p><a href="model.xlsx" download>Скачать готовую модель бака (Excel)</a>. В файле формулы уже заполнены; меняйте только жёлтые ячейки B2:B5.</p><p>В конце каждого часа модель прибавляет запланированный приток, вычитает запланированный расход и ограничивает итог диапазоном от нуля до ёмкости бака. Излишек не сохраняется. Модель не описывает колебания воды внутри часа и не учитывает нестабильный приток.</p>
+<div class="table-wrap"><table><thead><tr><th>Ячейка</th><th>Что содержит</th><th>Исходное значение</th></tr></thead><tbody><tr><td>B2</td><td>Ёмкость, л</td><td>40</td></tr><tr><td>B3</td><td>Начальный объём, л</td><td>10</td></tr><tr><td>B4</td><td>Приток, л за час</td><td>9</td></tr><tr><td>B5</td><td>Плановый расход, л за час</td><td>3</td></tr><tr><td>A7; B7</td><td>Час 0; начальный объём</td><td>0; <code>=$B$3</code></td></tr><tr><td>A8; B8</td><td>Следующий час; формула модели</td><td><code>=A7+1</code>; <code>=МИН($B$2;МАКС(0;B7+$B$4-$B$5))</code></td></tr></tbody></table></div>
+<p>Если собираете копию самостоятельно, протяните A8:B8 до строки 13 (включая конец шестого часа). При английских названиях функций используйте <code>MIN</code> и <code>MAX</code>; разделитель аргументов зависит от настройки таблицы. Без редактора считайте по тем же правилам вручную: отрицательный результат замените нулём, а число сверх ёмкости — ёмкостью.</p>
+<h2>3. Разбор исходного и изменённого сценариев</h2><ol><li>Чистый прирост равен 9 − 3 = 6 л в час. Получаем значения от часа 0 до часа 6: 10, 16, 22, 28, 34, 40, 40 л. В конце часа 6 расчёт без ограничений дал бы 46 л, но в баке остаётся 40.</li><li>Меняем только B4 с 9 на 7. Теперь чистый прирост 4 л; новый ряд: 10, 14, 18, 22, 26, 30, 34 л. Бак за шесть часов не заполняется.</li><li>Вывод: уменьшение притока в этой модели снизило итоговый объём до 34 л. Оно не означает, что при любых исходных данных уменьшится результат на те же 6 л: при насыщении бака влияние меняется.</li></ol><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>

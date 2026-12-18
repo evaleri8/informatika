@@ -1,11 +1,22 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция · Работа с готовой базой данных</title>
-  <link rel="stylesheet" href="../../../styles.css">
-</head>
-<body>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 32. Лекция. Работа с готовой базой данных</title><link rel="stylesheet" href="../../../styles2.css">
+<style>.lesson-page pre{padding:14px;overflow-x:auto;background:#eef2ff;border-radius:10px;line-height:1.55}
+.lesson-page .table-wrap{overflow-x:auto} .lesson-page code{overflow-wrap:anywhere} .lesson-page pre code{overflow-wrap:normal}
+.lesson-page table{border-collapse:collapse} .lesson-page th,.lesson-page td{border:1px solid #dbe3ec;padding:7px 10px;text-align:left}</style>
+</head><body class="lesson-page"><main class="lesson-container"><div class="lesson-topbar"><a class="lesson-back" href="../../../index.html#11-base">← К списку уроков</a>
+<span class="lesson-tag">11 КЛАСС · БАЗОВЫЙ УРОВЕНЬ</span></div>
+<header class="lesson-header"><p class="eyebrow">Урок №32 · Лекция</p><h1>Работа с готовой базой данных</h1></header>
+<nav class="lesson-nav" aria-label="Разделы урока"><a href="lection.html" aria-current="page">Лекция</a><a href="practice.html">Практика</a><a href="homework.html">Домашнее задание</a></nav><div class="info"><strong>Цель:</strong> получить ответ из готовой базы, отфильтровав строки и связав таблицы по ключам.</div>
+<h2>1. От вопроса к запросу</h2><p><strong>Запрос</strong> описывает, какие данные вернуть. В простом запросе <code>SELECT</code> задаёт столбцы, <code>FROM</code> — таблицу, <code>WHERE</code> — условие. <code>ORDER BY</code> задаёт порядок; <code>DESC</code> означает порядок от большего к меньшему. Кавычками отмечаем текст, числа пишем без них.</p>
+<h2>2. Учебная база «Школьная выставка»</h2><p>Таблица <code>sections</code> содержит код раздела <code>id</code> и название <code>title</code>: 1 — Робототехника, 2 — Дизайн, 3 — Анализ данных. В таблице <code>projects</code> поля <code>id</code> (код проекта), <code>title</code> (название), <code>section_id</code> (код раздела), <code>score</code> (баллы). Полные данные приведены в практике; готовая база и CSV находятся в папке урока.</p>
+<h2>3. Разбор: проекты с результатом от 90</h2><pre><code>SELECT title, score
+FROM projects
+WHERE score &gt;= 90
+ORDER BY score DESC, title;</code></pre><p>Сначала отбираем строки с 90 баллами и выше. Затем показываем только название и баллы. Результат: «Гид» (95), «Плакат» (91), «Снегомер» (90). Если баллы равны, второй ключ сортировки — название.</p>
+<h2>4. Получаем название раздела</h2><pre><code>SELECT p.title, s.title AS section, p.score
+FROM projects AS p
+JOIN sections AS s ON p.section_id = s.id
+WHERE s.id = 1
+ORDER BY p.score DESC;</code></pre><p><code>p</code> и <code>s</code> — короткие имена таблиц. Условие после <code>ON</code> связывает только строки с равными кодами раздела. Получатся «Снегомер» (90) и «Маяк» (76). Чтобы посчитать строки, используем <code>SELECT COUNT(*)</code>. Чтобы найти наибольший балл, используем <code>MAX(score)</code>.</p>
+<h2>5. Как запустить запрос</h2><p>В DB Browser for SQLite откройте <code>exhibition.sqlite</code> и вкладку выполнения SQL. Если установлена только среда Python 3, в папке урока откройте <code>query.sql</code>, впишите один запрос и запустите <code>python run_query.py</code> (на некоторых компьютерах Windows — <code>py run_query.py</code>). База открывается в режиме чтения. Без этих программ можно выполнить задания на бумаге по таблицам.</p><a class="bottom-next" href="practice.html">Перейти: практика →</a></main></body></html>
